@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using results from this repository."
+title: "Components and square frontiers of the divisor-successor graph"
+authors:
+  - family-names: Hyp6666
+repository-code: "https://github.com/Hyp6666/erdos-414-spiro"
+date-released: "2026-11-28"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Hyp6666
+  title: "Components and square frontiers of the divisor-successor graph"
+  year: 2026
+  url: "https://github.com/Hyp6666/erdos-414-spiro/blob/main/paper/main.pdf"

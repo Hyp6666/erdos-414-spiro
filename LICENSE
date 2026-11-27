@@ -1,0 +1,7 @@
+The original Lean, Python and C++ code and project build configuration in this repository are licensed under the MIT License. The English preprint (including its LaTeX sources and PDF), the README, and the research notes are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Code license: LICENSES/MIT.txt
+Documentation and paper license: LICENSES/CC-BY-4.0.txt
+Canonical CC BY 4.0 notice: https://creativecommons.org/licenses/by/4.0/
+
+External dependencies and cited works remain subject to their respective licenses.

@@ -1,0 +1,85 @@
+\section{A cutoff that preserves square parity}\label{sec:cap}
+
+For a fixed integer \(P\ge2\) set
+\begin{align*}
+ b_P(n)&=\#\{p>P:v_p(n)=1\},       & D_P(n)&=\frac{\tau(n)}{2^{b_P(n)}},\\
+ d_P(n)&=2^{\min(1,b_P(n))}D_P(n), & T_P(n)&=n+d_P(n).
+\end{align*}
+Thus \(D_P\) is multiplicative. At \(p>P\) its local factor is 1 when \(v_p(n)=1\), and is \(v_p(n)+1\) when \(v_p(n)\ge2\).
+The jump \(d_P(n)\) is positive, divides \(\tau(n)\), and is odd exactly at squares. It agrees with \(\tau(n)\) on every square. For \(u\) odd,
+\(T_P(2u)=2T_P(u)\), because the factor at 2 is uncapped.
+
+\begin{theorem}\label{thm:cap}
+For each fixed \(P\), there are arbitrarily large odd squares \(S\) and even integers \(z>S\) such that every \(1\le a\le S\) visits \(z\) under iteration of \(T_P\). In particular all positive \(T_P\)-orbits coalesce.
+\end{theorem}
+
+\subsection{A square that catches incoming odd orbits}
+\begin{lemma}\label{lem:rootgate}
+For each sufficiently large \(X\), at least \(c_P X\) odd \(s\in(X,2X]\) satisfy
+\[
+ 2D_P(s^2-d)\le d\qquad(0<d<s^2,\quad d\ {\rm even}).
+\]
+\end{lemma}
+\begin{proof}
+Use the product of normalized Haar measures on \(\widehat{\mathbb Z}=\prod_p\mathbb Z_p\). For fixed \(d\), \(D_P\) at a random argument below is defined by the same local rule. Only finitely many large primes contribute almost surely, by the summable square-divisibility probabilities away from \(2d\).
+
+Let \(W\) be odd and \(W\equiv0\bmod M\), with \(M\) an odd positive integer. For positive even \(d\) we claim, uniformly in \(M\),
+\begin{equation}\label{eq:haar}
+ \E\!\left[D_P(W^2-d)^2\mid W\ {\rm odd},\, W\equiv0\bmod M\right]
+ \ll_{P,\epsilon}d^\epsilon .
+\end{equation}
+There is no factor at 2. At \(p\nmid 2dM\), the roots are simple. For \(p>P\) the first nontrivial local contribution starts at valuation two, giving mean \(1+O(p^{-2})\). If \(p^a\Vert M\) and \(v_p(d)<2a\), the valuation is fixed at \(v_p(d)\). Otherwise write \(W=p^a U\) with \(U\) Haar uniform locally. For every integer \(e\), the probability \(p^j\mid U^2-e\) is at most \(2p^{-j/2}\) at an odd prime, by the square-root bound of Lemma~\ref{lem:sqtail}. Thus the conditional local second moment is at most \(C(v_p(d)+1)^2\) when \(p\mid d\), including primes outside \(M\). If \(p\mid M\) and \(p\nmid d\) its factor is 1. The finite small primes and the convergent product away from \(dM\), together with \(C^{\omega(d)}\tau(d)^2\ll_\epsilon d^\epsilon\), prove \eqref{eq:haar}.
+
+Fix \(0<\epsilon<1\). Choose \(K\) large enough that, by \eqref{eq:haar} and Markov's inequality, the conditional probability of a failure at any even \(d>K\) is less than \(1/4\). Choose \(Y\ge\max(K,P)\) with \(2K\sum_{p>Y}p^{-2}<1/4\). Take \(M\) divisible by sufficiently high powers of all odd primes at most \(Y\). For even \(d\le K\) these odd valuations of \(W^2-d\) now equal those of \(d\). Outside the event that a large prime square divides one of the \(W^2-d\), its \(D_P\) is at most \(\tau(d_{\rm odd})\le d/2\), where \(d_{\rm odd}\) is the odd part of \(d\). We have obtained a positive Haar mass \(\delta_P\) of good roots satisfying all the tests.
+
+Here is the passage to integers, including the uniform tail. Put \(D_X=2\max_{n\le4X^2}\tau(n)=X^{o(1)}\). Uniformly for \(1\le d\le D_X\),
+\begin{equation}\label{eq:quadmoment}
+       \sum_{X<s\le2X} D_P(s^2-d)^2\ll_{P,\epsilon} Xd^\epsilon .
+\end{equation}
+Fix \(0<\eta<1/4\). Lemma~\ref{lem:sqtail} removes the roots with squarefull part larger than \(X^\eta\) at cost \(o(X)\), even after weighting by \(\max_{n\le4X^2}\tau(n)^2=X^{o(1)}\). For the rest, sum over squarefull divisors \(m\le X^\eta\), bounding the weight from the actual squarefull part by \(4^{\pi(P)}\tau(m)^2\). The main term is bounded by a constant times
+\[
+ X\sum_{m\ {\rm squarefull}}\frac{\tau(m)^2\rho_d(m)}m
+ \ll X\prod_{p\mid2d}(1+C/p)\ll_\epsilon Xd^\epsilon .
+\]
+The local factors are \(1+O(p^{-2})\) away from \(2d\) and \(1+O(1/p)\) otherwise by the prime-power root bound. The remainder from counting incomplete periods is \(X^{\eta+o(1)}\), since \(\rho_d(m)\le2^{1+\omega(m)}\sqrt{(m,d)}\) and \(d\le D_X\).
+
+For fixed \(d\), the local tests in integers converge to their Haar frequencies. In detail, primes \(Y'<p\le X^{2/3}\), with \(Y'>2d\), divide \(s^2-d\) to order at least two for at most \(O_d(X/Y'+X^{2/3})\) roots in total. Larger primes cost \(X^{2/3+o(1)}\) by the large-\(q\) argument in Lemma~\ref{lem:sqtail}. High powers at a fixed prime have limiting frequency \(O_{p,d}(p^{-j/2})\). Everything left is a finite congruence test, also jointly for finitely many \(d\). Retain the original congruences \(2\nmid s\) and \(M\mid s\) in these tests. For all even \(d\le B\) the limiting success frequency is therefore at least \(\delta_P\). Failures with \(d>B\) have upper frequency \(O_{P,\epsilon}(B^{-1+\epsilon})\) by \eqref{eq:quadmoment} and \(\sum_{d>B} d^{-2+\epsilon}\), since none has \(d>D_X\). Choose \(B\) after \(\delta_P\) is fixed. This proves the lemma.
+\end{proof}
+
+\subsection{Two sets of linear cuts}
+We call \(y\) a middle mark if \(4\mid y\), \(d_P(y)\equiv2\bmod4\), and
+\[
+ d_P(y-4)\le6,\qquad
+ d_P(y-d)\le d\quad(0<d<y,\ 4\mid d,\ d\ne4).
+\]
+We call \(b\) a last mark if \(b\) is odd and
+\(d_P(b-d)\le d\) for every even \(0<d<b\).
+\begin{lemma}\label{lem:marks}
+Both types of marks contain a set of positive natural density whose indicator can be approximated arbitrarily well by periodic indicators in upper density.
+\end{lemma}
+\begin{proof}
+For last marks, condition an odd Haar integer \(W\) to be divisible by high powers of every odd \(p\le Y\). For middle marks choose
+\(M_0=\prod_{p\le Y}p^{a_p}\), each \(a_p\) even and sufficiently large, and require
+\(W\equiv M_0\bmod M_0\prod_{p\le Y}p\). In the latter cylinder the fixed valuations are exactly \(a_p\).
+For either cylinder the conditional second moment of \(D_P(W-d)\) is \(O_{P,\epsilon}(d^\epsilon)\) for the shifts of the relevant parity. Indeed \(v_p(W-d)\) is fixed when \(v_p(d)\) is less than the imposed valuation. When cancellation is possible, the remaining valuation after the fixed digits has a geometric tail \(\Prob(v_p\ge j)=p^{-j}\) for a uniform local integer. Any forced initial valuation is at most \(v_p(d)+1\) in this case. The local factor is then \(O((v_p(d)+2)^2)\). At unconditioned large primes the second moment is \(1+O(p^{-2})\). This gives the stated bound uniformly in the imposed powers.
+
+First take \(K\) large, so the union of failures \(2D_P(W-d)>d\) for \(d>K\) has conditional probability less than \(1/4\). Then take \(Y\) large, so the probability of any \(p>Y\) with \(p^2\mid W-d\) at a tested \(d\le K\) is less than \(1/4\), including \(p^2\mid W/M_0\) for the middle mark. Choose the fixed powers high enough to lock the small-prime valuations for \(d\le K\). For the odd centre the resulting bound is \(2\tau(d_{\rm odd})\le d\). At the middle centre it is \(2\tau(d)\le d\) for multiples of 4 at least 8, with \(2\tau(4)=6\). Check \(d=8,12\) directly and use \(2\tau(d)\le4\sqrt d\) for \(d\ge16\).
+For integers in the middle cylinder also require \(W/M_0>1\) squarefree. The extra large-prime square exclusions have just been counted. Its prime factors all exceed \(Y\), so \(d_P(W)=2\tau(M_0)\equiv2\bmod4\).
+
+To justify density and periodic approximation, keep the stronger tests with \(2D_P\) on the negative shifts, and for the middle centre retain the stated squarefree condition. For a finite list of shifts they are limits in upper density of periodic conditions. The densities of the omitted large prime squares are bounded using
+\(\sum_{Y'<p\ll\sqrt x}(x/p^2+1)\ll x/Y'+\sqrt x\), and each fixed high prime power has vanishing limiting density as its exponent tends to infinity. The same calculation works for \(W/M_0\) on its fixed progression.
+Finally \(\sum_{n\le x}D_P(n)^2\ll_P x\). Indeed \(D_P^2=1*f\) for a nonnegative multiplicative \(f\), by monotonicity of the local factors in the exponent, with \(f(p)=0\) for \(p>P\) and \(\sum f(n)/n<\infty\) by the Euler product. A source \(n\) with \(2D_P(n)>B\) can spoil at most \(2D_P(n)\) centres via shifts larger than \(B\). The upper density error is \(O_P(1/B)\). The finite tests thus converge in upper density, with positive limiting density by the Haar estimate. Every surviving centre is a mark because \(d_P\le2D_P\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+Take an odd root \(s\) from Lemma~\ref{lem:rootgate} and write \(S=s^2\). The interval \([S+s/4,S+3s/2]\) contains at most one integer \(2u^2\), since neighbouring such integers there differ by \((2\sqrt2+o(1))s\). Its longer subinterval free of them has length \(\gg X\). Divide it into eighths. Seek a middle mark \(y\) in the second eighth and a point \(2b\) in the sixth, with \(b\) a last mark.
+
+All but \(o(X)\) roots admit both choices. Indeed these intervals are disjoint for distinct roots, also after dividing the second family of intervals by 2. A periodic approximation of a mark set of density \(\delta>0\) and upper-density error at most \(\varepsilon<\delta/4\) supplies \(\gg_\delta X\) candidate integers in each interval for sufficiently large \(X\). Each interval missing the mark spends at least that many errors. The total number of errors up to \(5X^2\) is \(O(\varepsilon X^2)+o_\varepsilon(X^2)\). Let \(\varepsilon\to0\). Lemma~\ref{lem:rootgate} leaves a positive proportion of roots with all three choices.
+
+All jumps at relevant sources are at most \(D=\max_{n\le5X^2}\tau(n)=X^{o(1)}\), shorter than each buffer. Consider the first step from \(n\le S\) to a value above \(S\). If \(n<S\) is odd, the root condition makes this impossible. At \(n=S\) the orbit becomes even. An even crossing source is in \([S-D,S)\), where there is no square, so it stays even. Thus all crossing orbits are even and remain even through the marks, strictly below \((s+1)^2\).
+
+Consider their first step strictly past \(y\). A source divisible by 4 must be \(y\) or \(y-4\) by the middle-mark inequalities. From \(y\) it goes to \(2\bmod4\), and from \(y-4\) a strict crossing can only land at \(y+2\). A source already \(2\bmod4\) is \(2u\) with \(u\) odd. It can leave this class only at a square half \(u\), by exact doubling. The buffer excludes \(2u^2\) from the portion just left of \(y\) through \(2b\). The orbit is consequently \(2\bmod4\) after crossing \(y\) and is still below \(2b\). From \(2u<2b\) in this class the last-mark inequality gives
+\(T_P(2u)=2(u+d_P(u))\le2b\). Strict increase forces a visit to \(2b\).
+\end{proof}
+
+For each finite real orbit segment, sufficiently large \(P\) reproduces every step. This observation does not give a common meeting time as \(P\) varies. In fact the formal theorem \lean{Spiro.CappedDivisors.orbit_discrepancy} shows that for every fixed cutoff and every real orbit the ratio \(\tau(n)/d_P(n)\) exceeds arbitrarily large bounds at arbitrarily high orbit points. The square-root construction above chooses \(s\) divisible by every odd prime up to \(Y\ge P\), forcing \(\log s\ge(1+o(1))P\) as \(P\to\infty\). These squares lie beyond the elementary agreement range \(n<(P+1)^2\).

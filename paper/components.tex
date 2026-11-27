@@ -1,0 +1,85 @@
+\section{Cuts at multiples of small prime powers}\label{sec:components}
+
+Take \(X=N\) and fix \(2\log2<B<2\). Write
+\[
+ H=\floor{(\log X)^B},\qquad U=\floor{H/\log\log X},\qquad y=c\log X,
+ \qquad P=\prod_{p\le y}p .
+\]
+All products indexed by \(p\) are over primes. Define
+\[
+ Q=\prod_{p\le y}p^{1+\floor{\log H/\log p}},\qquad
+ \mathcal T=\{t:2X<t\le3X,\ Q\mid t\}.
+\]
+Since \(\log Q\le\vartheta(y)+\pi(y)\log H\), a fixed sufficiently small \(c=c(B)>0\) gives \(Q\le X^{1/10}\). There are \(X/Q+O(1)\) centres in \(\mathcal T\). Denote their uniform average by \(\E_t\).
+
+\begin{lemma}[Counting crossings]\label{lem:band}
+With \(F_t=\#\{1\le m<t-U:h(m)>t\}\), we have
+\[
+ R(N)\le 1+F_t+
+     \frac1H\sum_{\substack{-U\le d<H\\d\ne0}}\tau(t+d).
+\]
+\end{lemma}
+\begin{proof}
+Choose a representative in \([1,N]\) of each class. At each cut \(t+i\), \(1\le i\le H\), their first crossing sources are distinct. Each far source counted by \(F_t\), and the single source \(t\), can occur for at most \(H\) cuts. A remaining source \(m\in[t-U,t+H)\) can occur for at most \(\tau(m)\) cuts, since they lie in \((m,h(m)]\). Sum and divide by \(H\). This is the finite estimate \lean{Spiro.band_crossing_budget}.
+\end{proof}
+
+\begin{lemma}\label{lem:far}
+For fixed \(B>2\log2\), \(\E_t F_t=o(\log X)\).
+\end{lemma}
+\begin{proof}
+Writing \(m=t-d\) restricts \(U<d\le4\sqrt X\), since \(\tau(m)\le2\sqrt m\). Put \(g=(d,Q)\), \(F=Q/g\). As \(t\) varies, \((t-d)/g\) lies in a single reduced class modulo \(F\), with variable of size and interval length \(\asymp X/g\).
+For fixed \(r>1\), use \(\tau(gv)^r\le\tau(g)^r\tau(v)^r\) and Shiu's theorem \cite{Shiu} to obtain
+\[
+ \E_t\tau(t-d)^r
+   \ll_r \tau(d)^r\frac{F}{\varphi(F)}(\log X)^{2^r-1}
+   \ll_r \tau(d)^r(\log y)(\log X)^{2^r-1}.
+\]
+Indeed \(F\le X^{1/10}\) is smaller than the square root of the interval length, the residue is reduced, and the nonnegative multiplicative function \(\tau^r\) has prime value \(2^r\), exponential prime-power bounds and subpower growth. An interval can be split into a bounded number of admissible intervals. The case \(F=1\) gives the ordinary mean. In particular \(\sum_{d\le z}\tau(d)^r\ll_r z(\log(2z))^{2^r-1}\).
+Using \(\ind_{\tau(t-d)>d}\le\tau(t-d)^r/d^r\) and partial summation now gives
+\[
+ \E_t F_t\ll_r(\log y)(\log X)^{2^r-1}
+                    U^{1-r}(\log(2U))^{2^r-1}.
+\]
+Choose \(r>1\) sufficiently close to 1 that \(2^r-1-B(r-1)<1\). Such an \(r\) exists because \((2^r-2)/(r-1)\to2\log2\). The remaining factors are powers of \(\log\log X\).
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+Uniformly for \(0<|d|\le H\), putting \(g=(Q,d)\), we have
+\[
+ \E_t\tau(t+d)\le(1+o(1))\,\tau(g)\frac{\varphi(P)}{P}\log X .
+\]
+\end{lemma}
+\begin{proof}
+The valuation of \(Q\) at each \(p\le y\) exceeds that of \(d\). Thus \(g\) is the full \(y\)-smooth part of \(|d|\). The integer \(v=(t+d)/g\) is coprime to \(P\), belongs to a reduced residue class modulo \(F=Q/g\), and \(\tau(t+d)=\tau(g)\tau(v)\). Since \(v\le4X/g\), a complementary pair of divisors has one member at most \(Z=\sqrt{4X/g}\). For each \(a\le Z\) coprime to \(P\), the condition \(a\mid v\) selects one residue class for \(t/Q\) modulo \(a\). Consequently
+\[
+ \E_t\tau(v)\le 2\sum_{\substack{a\le Z\\(a,P)=1}}\frac1a
+                  +O(QZ/X).
+\]
+Here \(P\le Q<Z\) for large \(X\). Inclusion--exclusion and the harmonic sum formula give
+\[
+ \sum_{\substack{a\le Z\\(a,P)=1}}\frac1a
+ =\frac{\varphi(P)}P
+ \left(\log Z+\gamma+\sum_{p\le y}\frac{\log p}{p-1}\right)
+ +O(2^{\pi(y)}/Z).
+\]
+The error follows by expanding over divisors \(b\mid P\) and using an \(O(b/Z)\) error for the inner harmonic sum. Now \(2^{\pi(y)}=X^{o(1)}\), the prime sum is \(O(\log y)\), and \(2\log Z=\log X+O(\log H)\). Mertens' product theorem gives \(\varphi(P)/P\asymp1/\log y\), so all displayed errors are uniform on the required scale.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+Put \(A(H,y)=\sum_{a\le H,\,P^+(a)\le y}1/a\), admitting \(a=1\).
+Since \(\tau((d,Q))\) counts the smooth divisors of \(|d|\), its sum over \(1\le d\le H\) is at most \(HA(H,y)\). The negative offsets cost at most \(UA(H,y)\). The three lemmas give, since \(U/H=o(1)\) and \(A(H,y)\ll\log H\),
+\[
+ \frac{R(N)}{\log N}\le\frac{\varphi(P)}P A(H,y)+o(1).
+\]
+As \(\log H/\log y\to B\in(1,2)\), an integer up to \(H\) contains at most one prime factor exceeding \(y\), counted with multiplicity. Thus
+\[
+ A(H,y)=\sum_{a\le H}\frac1a-
+                  \sum_{y<p\le H}\frac1p\sum_{b\le H/p}\frac1b .
+\]
+Replacing the inner sum by \(\log(H/p)\) costs \(O_B(1)\) after summing over primes. Uniformly for \(1\le v\le B+o(1)\), Mertens' formula gives \(\sum_{y<p\le y^v}1/p=\log v+o(1)\). Partial summation yields
+\[
+ \lim_{X\to\infty}\frac{A(H,y)}{\log y}
+       =B-\int_1^B\frac{B-v}{v}\,dv=2B-1-B\log B.
+\]
+Combine this with \(\varphi(P)/P\sim e^{-\gamma}/\log y\). First take the upper limit in \(X\) for fixed \(B\), then let \(B\downarrow2\log2\). The limiting expression is increasing for \(1<B<2\), since its derivative before multiplication by \(e^{-\gamma}\) is \(1-\log B\).
+\end{proof}

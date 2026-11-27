@@ -1,0 +1,123 @@
+\section{The first moment of square frontiers}\label{sec:squares}
+
+For \(n\le(s-1)^2\), \(n+\tau(n)\le n+2\sqrt n\le s^2-1\). Thus the complete frontier is described by
+\begin{align*}
+ a_s&=\sum_{1\le j\le2s-2}\ind_{\tau(s^2-j)\ge j},\\
+ E_s&=\{\tau(s^2-j)-j:1\le j\le2s-2,\ \tau(s^2-j)\ge j\}.
+\end{align*}
+For example, the edges from \(6,7,8\) land at \(10,9,12\), respectively, so \(a_3=3\) and \(E_3=\{0,1,3\}\).
+In this section \(L=\log\log X\). Put \(\rho_j(m)=\#\{a\bmod m:a^2\equiv j\bmod m\}\) and \(G(j)=\prod_{p\mid 2j}(1+1/p)\).
+
+\subsection{A uniform bound on the average character weight}
+For nonsquare \(j=b t^2>0\), with \(b>1\) squarefree, let \(\chi_b\) be the primitive real character of \(\mathbb Q(\sqrt b)\), of conductor at most \(4b\). Write
+\[
+ M(j)=\sup_{z\ge2}\left|\sum_{p\le z}\frac{\chi_b(p)}p\right|.
+\]
+\begin{lemma}\label{lem:char}
+For fixed \(A>0\), \(\sum_{j\le Y,\ j\ {\rm nonsquare}}e^{AM(j)}G(j)^A\ll_A Y\).
+\end{lemma}
+\begin{proof}
+First sum over squarefree \(1<b\le Y\) with weight \(1/Y\).
+On a dyadic block \(P<p\le2P\) of odd primes, with \(P\le Y^{1/8}\), the squared \(L^2\) norm of the block sum is
+\(O(P^{-1}+P^2/Y)\). Indeed \(\chi_b(p)=(b/p)\). Enlarge the nonnegative square to all integers \(b\le Y\). Distinct prime characters have mean zero over a period \(pp'\), leaving a boundary error \(O(P^2/Y)\) after multiplication by the reciprocal-prime weights. The diagonal contributes \(O(1/P)\).
+By the triangle inequality the sum of the absolute complete-block sums from \(Z\) to \(Y^{1/8}\) has \(L^2\) norm \(O(Z^{-1/2}+Y^{-3/8})\). A partial end block costs an absolute constant pointwise.
+
+The sum of \(1/p\) from \(Y^{1/8}\) to \(Y^3\) is bounded.
+For \(P\ge Y^3\), the multiplicative large sieve for the distinct primitive characters just defined bounds the squared norm by
+\[
+ \ll Y^{-1}(Y^2+P)\sum_{P<p\le2P}p^{-2}
+ \ll (Y\log P)^{-1}.
+\]
+Sum the norms up to \(\exp(Y^\delta)\) to get \(O(Y^{-(1-\delta)/2})\), for \(0<\delta<1/4\). Beyond this point the Siegel--Walfisz theorem and partial summation give \(O_\delta(1)\) for every partial tail, since \(4Y\) is bounded by a fixed power of the logarithm of its lower endpoint \cite{IK}. These bounds allow ineffective constants.
+
+For \(z\) large take \(Z=\min(Y^{1/8},\exp(\exp(z/2)))\). The sum up to \(Z\) is at most \(z/2+O(1)\) in absolute value. Chebyshev's inequality for the remaining complete blocks gives
+\[
+ Y^{-1}\#\{b:M(b)>z+C_\delta\}
+      \ll_\delta \exp(-\exp(z/2))+Y^{-1/2}.
+\]
+When \(Z=Y^{1/8}\) the small-block tail is empty. Also \(M(b)\le\delta\log Y+O_\delta(1)\) pointwise, by taking absolute values up to \(\exp(Y^\delta)\). Integrate the tail, with \(A\delta<1/4\), to get \(\sum_b e^{AM(b)}\ll_A Y\).
+Sum over square multipliers \(t^2\) using \(\sum t^{-2}<\infty\).
+Finally \(G(j)\) has bounded mean of every fixed positive power, by expanding the product and using \(\sum_p p^{-2}<\infty\). Cauchy--Schwarz proves the claim.
+\end{proof}
+
+\subsection{Counting large square factors}
+The next estimate will also transfer a local calculation for the capped map to integer roots. A number is squarefull if every prime dividing it has exponent at least two. The squarefull part of an integer is the product of all of its prime powers of exponent at least two.
+\begin{lemma}\label{lem:sqtail}
+Suppose \(0<|d|\le X^{o(1)}\) uniformly and \(0<\eta<1/4\) is fixed. The number of \(X<s\le2X\) for which the squarefull part of \(s^2-d\) exceeds \(X^\eta\) is
+\[
+ \ll X^{1-\eta/3+o(1)}+X^{2/3+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Such an integer has a square divisor \(q^2\) with \(q>X^{\eta/3}\), since \(\floor{e/2}\ge e/3\) for \(e\ge2\).
+At an odd prime power the number of square roots is at most \(2\sqrt{(p^a,d)}\), and at 2 one may replace 2 by 4. This follows by factoring out the common even valuation and counting unit square roots, or by counting multiples of \(p^{\lceil a/2\rceil}\) in the zero class. Thus \(\rho_d(m)\le2^{1+\omega(m)}\sqrt{(m,d)}\). For \(q\le X^{2/3}\) the sum of \((X/q^2+1)\rho_d(q^2)\) over the indicated \(q\)'s gives the claim.
+
+For larger \(q\) write \(s^2-wq^2=d\), so \(1\le w\ll X^{2/3}\). For fixed \(w\), split \((s,q)\) by its two residues modulo \(|d|\).
+For two solutions put \(\alpha_i=s_i+q_i\sqrt w\).
+The ratio \(r=\alpha_1/\alpha_2\) has
+\[
+ \tfrac12(r+r^{-1})=(s_1s_2-wq_1q_2)/d\ \in\Z .
+\]
+Indeed the numerator is \(d\) modulo \(|d|\). Distinct solutions have distinct \(\alpha_i\), since the corresponding conjugates are \(d/\alpha_i\). In increasing order consecutive ratios are at least \(2+\sqrt3\). All \(\alpha_i\asymp X\), so there are \(O(1)\) per class. The same identity holds for square \(w\), or one can factor \(d=(s-\sqrt w\,q)(s+\sqrt w\,q)\) in that case. Summing over \(w\) costs \(O(X^{2/3}d^2)\).
+\end{proof}
+
+\subsection{An upper bound for crossing sources}
+Uniformly for \(1\le j\le4X\),
+\begin{equation}\label{eq:rough}
+ \sum_{X<s\le2X}\tau(s^2-j)^2\ll X(\log X)^C
+\end{equation}
+for an absolute \(C\). To see this, put the prime factors of \(n=s^2-j\le4X^2\), with multiplicities, in successive groups of product at most \(2X\), starting a new group when necessary. There are at most three groups, since the products of groups one and two and of groups three and four would both exceed \(2X\). A prime individually exceeding \(2X\) can instead be taken out once. Consequently \(\tau(n)^2\le4\sum_{m\mid n,\,m\le2X}\tau(m)^6\), by bounding the product using its largest group divisor count. Each congruence class modulo \(m\) occurs \(O(X/m)\) times. At a prime power,
+\(\rho_j(p^a)/p^a\le4p^{-\lceil a/2\rceil}\).
+The Euler factors of the resulting upper sum \(\sum_{m\le2X}\tau(m)^6\rho_j(m)/m\) are \(1+O(1/p)\), proving \eqref{eq:rough}. We may now discard \(j>(\log X)^B\) at total cost \(O(X)\) by division by \(j^2\), taking \(B>C+2\).
+
+Square shifts \(j=t^2\) cost \(O(X\log X)\). Count \(t\le\log X\) directly. For larger \(t\) use \(\ind_{\tau\ge t^2}\le\tau/t^2\) and divisor pairing to get \(\sum_s\tau(s^2-j)\ll X\sum_{m\le2X}\rho_j(m)/m\ll X(\log X)^2\).
+At odd \(p\nmid j\) there are at most two roots at every level. If \(p\mid j\), levels one and two contribute at most \(1/p\) each, and subsequent levels contribute \(O(p^{-2})\). This gives the exponent 2.
+
+For nonsquare \(j\), write \(s^2-j=mv\) with \(m\) the squarefull part, so \(v\) is squarefree and \((m,v)=1\).
+We can retain only \(m\le(\log X)^{B'}\), taking \(B'>6B+8\).
+Indeed for \((\log X)^{B'}<m\le X^{1/10}\), each \(m,j\) costs
+\(\ll X\,2^{1+\omega(m)}\sqrt j/m\). The series
+\(\sum_{m\ {\rm squarefull}}2^{\omega(m)}/m^{3/4}\) converges by its Euler product. Summing over \(j\) gives \(O(X)\). Larger \(m\) are covered by Lemma~\ref{lem:sqtail}, even after summing over these \(j\).
+
+Set \(k=\omega(v)\). Here \(k\ge1\), \(j\le\tau(m)2^k\), and the contribution with \(k>R L\) is \(O(X)\) by \eqref{eq:rough} and \(2^{2k}\le\tau(s^2-j)^2\), taking \(R\) sufficiently large. On a root \(a\bmod m\) write \(s=a+mt\). The quotient polynomial is
+\[
+ Q_a(t)=mt^2+2at+(a^2-j)/m .
+\]
+It is irreducible over \(\mathbb Q\) and has discriminant \(4j\). A fixed prime divisor dividing \(m\) excludes the class because \((v,m)=1\). Outside \(m\), the square polynomial has no fixed prime divisor. At \(p\nmid2jm\) it has \(1+\chi_{\mathrm{sf}(j)}(p)\) roots, where \(\mathrm{sf}(j)\) denotes the squarefree kernel. At other primes in a retained class there are at most two roots.
+
+Apply the one-polynomial case of Tenenbaum's local upper bound \cite[Thm.~1 and Remark~(ii)]{Tenenbaum}. Its parameter interval has height and length \(\asymp X/m\) and can be divided into at most two intervals of length between the square root of the left endpoint and that endpoint. All coefficients are polylogarithmic and \(1\le k\le RL\). The deviation of the reciprocal-prime root sum from \(\log\log x\) is at most \(M(j)+O(1+\sum_{p\mid 2jm}1/p)\). The bad-prime factor from the leading coefficient and discriminant is bounded by a fixed power of \(G(m)G(j)\). The theorem therefore gives, over all classes for this \(m,j,k\),
+\[
+ \ll_R \frac{X}{m\log X}\frac{L^{k-1}}{(k-1)!}
+      \rho_j(m)G(m)^{C_R}G(j)^{C_R}e^{C_RM(j)} .
+\]
+For \(D\ge1\), \(\sum_{j\le D}(m,j)\le D\tau(m)\), by expanding the gcd using \(\varphi\). The root bound in Lemma~\ref{lem:sqtail}, Lemma~\ref{lem:char}, and Cauchy--Schwarz show that the sum of the \(j\)-dependent weight up to \(D\) is \(O_R(D\,2^{\omega(m)}\sqrt{\tau(m)})\). Take \(D=\tau(m)2^k\). The remaining series over squarefull \(m\) is bounded by the convergent Euler product for
+\(\sum 2^{\omega(m)}\tau(m)^{3/2}G(m)^{C_R}/m\).
+Finally \(\sum_{k\ge1}2^k L^{k-1}/(k-1)!=2e^{2L}\). Division by \(\log X\) gives the upper bound of Theorem~\ref{thm:frontier}.
+
+\subsection{Counting different landing points}
+For each \(|k-2L|\le\sqrt L\), choose shifts \(2^{k-1}<j\le2^k\) divisible by 6, nonsquare, with \(M(j)+\log G(j)\le C_0\). Lemma~\ref{lem:char} and an absolute sufficiently large \(C_0\) leave \(\gg2^k\) choices on each block. We give a uniform lower bound for each.
+
+Take \(y=X^\varepsilon\). For \(p_0<p\le y,\ p\nmid2j\) give \(p\) weight \(w_p=\rho_j(p)/p\). For a good \(j\) their total \(W\) is \(L+O_{C_0,p_0,\varepsilon}(1)\).
+Draw \(k\) primes independently with probabilities \(w_p/W\). The repeat probability is \(O(1/p_0)\), the expected log product is \(O(\varepsilon\log X)\), and the expected sum of the prime reciprocals is \(O(1)\). These follow from \(\rho_j(p)\le2\), \(k/W\to2\), and Mertens' estimates. Choose \(p_0\) large, \(\varepsilon\) small, and \(C_1\) large. A fixed positive proportion of the weight then has distinct primes, product \(a\le X^{1/8}\), and \(\sum_{p\mid a}1/p\le C_1\). Passing to unordered choices gives
+\[
+ \sum_a \rho_j(a)/a\gg W^k/k!\gg L^k/k!.
+\]
+For each such \(a\), there are \(\rho_j(a)\varphi(a)\) classes modulo \(a^2\) forcing exact valuation one at every chosen prime. This counts the lifts of simple roots. In each class sieve out all other primes \(p\le y\). The local densities \(g(p)=\rho_j(p)/p\) for \(p\nmid a\) are strictly less than 1, also at 2 and 3 since \(6\mid j\). Their upper dimension is two:
+\[
+ \prod_{w\le p<z}(1-g(p))^{-1}\le K(\log z/\log w)^2\qquad(2\le w\le z).
+\]
+Here \(K\) is absolute, by \(\rho_j(p)\le2\) and Mertens' theorem. The lower sieve product is \(\gg1/\log X\), by the bound on \(M(j)+\log G(j)\), including the primes dividing \(2j\). Omitting the primes dividing \(a\) can only increase it. Use the fundamental lemma in \cite[Lem.~5.1]{TT} with level \(X^{1/4}\). We choose \(\varepsilon\) so small that the dimension-two relative error in the lemma is less than \(1/2\). In each progression the total counting remainder is \(\ll\sum_{d\le X^{1/4}}2^{\omega(d)}\ll X^{1/4}\log X\), whereas the progression has length \(\asymp X/a^2\ge cX^{3/4}\). Endpoint conventions at \(y\) can be implemented with \(z=\floor y+1\).
+Since \(\varphi(a)/a\gg1\) and the choices of the entire small-prime part are disjoint, we have at least
+\begin{equation}\label{eq:lowerj}
+       \gg X\,p_k,\qquad p_k=\frac{L^k}{k!\log X}
+\end{equation}
+roots for this shift.
+
+For each root so counted, \(s^2-j=av\), with \(v>1\) and all its prime factors bigger than \(y\). Thus \(\tau(s^2-j)=2^k t\) with \(2\le t\le T_0=2^{\lceil3/\varepsilon\rceil}\).
+The landing offset \(e=2^kt-j\) lies in \([2^k,T_0 2^k]\). For fixed \(s,e\), this permits \(O(1)\) choices of \(k\), and then \(t\) determines \(j\). Hence the multiplicity after identifying landing points is bounded. Summing \eqref{eq:lowerj} over shifts and \(k\) gives \(\gg X\log X\), since \(\sum_{|k-2L|\le\sqrt L}(2L)^k/k!\gg e^{2L}\) by Stirling's formula.
+
+For completeness, let \(Z_s\) count the selected shifts for \(s\). For two distinct good shifts \(j_i\), joint selection implies \(\omega(s^2-j_i)=k_i+c_i\) with \(1\le c_i\le\lceil3/\varepsilon\rceil\). Apply the two-polynomial version of \cite[Thm.~1]{Tenenbaum}. The quadratics are distinct and irreducible. Their product has no fixed prime divisor, since \(6\mid j_i\) and at primes beyond 3 it has at most four roots. The individual prime sums are bounded as above and the new bad primes divide \(j_1-j_2\). The resulting upper bound is
+\[
+ \ll X p_{k_1}p_{k_2}\prod_{p\mid j_1-j_2}(1+C/p).
+\]
+Bounded shifts of \(k_i\sim2L\) change the factorial weights by a bounded factor. Fix the point in the shorter shift block and sum over the longer. The mean of the last product is bounded since each absolute difference occurs at most twice and \(\sum_{d\le T}\prod_{p\mid d}(1+C/p)\ll T\). Summing the two indices, including the diagonal separately, gives \(\sum_s Z_s^2\ll X(\log X)^2\). From \(\sum_s Z_s\gg X\log X\) and \(Z_s\ll |E_s|\), Cauchy--Schwarz proves the positive-proportion statement.

@@ -1,0 +1,16 @@
+/.lake/
+/build/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.toc

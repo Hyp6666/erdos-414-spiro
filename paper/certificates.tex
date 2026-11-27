@@ -1,0 +1,111 @@
+\section{Kernel-checked reductions, rigidity and obstructions}\label{sec:lean}
+
+The development uses Lean~4 \cite{Lean} and mathlib \cite{mathlib}. It defines \lean{Spiro.Meets} using two independently chosen iteration counts. The definition \lean{Spiro.Conjecture} quantifies over positive starting values. The following arguments concern the original \(h\).
+
+\begin{proposition}[Two dilations]\label{prop:dil}
+All positive orbits coalesce if and only if \(n\sim2n\) and \(n\sim3n\) for every positive \(n\).
+\end{proposition}
+\begin{proof}
+Assume the two families of identifications. Write \([n]\) for the class of \(n\), so that \([h(n)]=[n]=[2n]=[3n]\). We descend from \(n>1\) to a smaller positive representative. If 2 or 3 divides \(n\), divide by it. Otherwise \(n\ge5\) is odd, and \(d=\tau(n)<n\) since \(n-1\nmid n\). For every \(v\ge0\), \(h(2^v n)=2^v n+(v+1)d\).
+
+If \(3\nmid d\), one of \(n+d,2n+d\) is divisible by 3. Both lie in \([n]\), the latter since \(h(8n)=4(2n+d)\). Division by 3 yields a smaller representative.
+If \(3\mid d\), write \(d=3\cdot2^v u\) with \(u\) odd. For even \(v\), \(h(2^v n)=2^v(n+3(v+1)u)\). The expression in parentheses is even and strictly less than \(2n\), using \(v+1\le2^v\). For odd \(v\), coprimality gives \(\tau(3n)=2d\), whence
+\(h(3\cdot2^{v+1}n)=3\cdot2^{v+1}(n+(v+2)u)\).
+Again the parentheses are even and strictly less than \(2n\), since \(v+2\le3\cdot2^v\). Halving finishes the descent. Strong induction proves the forward identifications sufficient. Necessity follows from global coalescence.
+\end{proof}
+
+\begin{proposition}[Rigidity on residue classes]
+For every \(q\ge1\) and height \(B\), the directed graph on \(\Z/q\Z\) with the edges \(x\bmod q\longrightarrow h(x)\bmod q\) for \(x>B\) is strongly connected. Every eventually periodic orbit-invariant colouring is constant.
+\end{proposition}
+\begin{proof}
+Fix \(a\ge1\). Choose a prime \(p>a\) congruent to 1 modulo \(q\). For any positive \(d\), choose arbitrarily large \(e\) with \(e+1\equiv d\bmod q\). The real edge at \(a p^e\) gives the projected edge \(a\to a+d\tau(a)\). From \(a=1\) this reaches any prescribed residue. From \(a>2\) take \(d=2q-1\) to reach \(a-\tau(a)\bmod q\), a smaller positive representative. From 2 use \(2\to4\to1\). This proves connectivity. An eventually periodic colouring that is constant on real edges therefore has just one colour on a tail. Every positive orbit eventually reaches that tail.
+\end{proof}
+
+\begin{proposition}[Two classes and a prime obstruction]\label{prop:odd}
+If all even starts coalesce and some orbit from \(a\) stays odd forever, the graph has exactly two classes, represented by \(a\) and \(2a\).
+Furthermore, for odd \(s\ge5\), suppose every \(1\le a\le s^2\) visits the same even \(z\le(s+1)^2\). Then \(s-2,\ s+2,\ s^2-2\) are all prime.
+\end{proposition}
+\begin{proof}
+The double of a permanently odd orbit consists exactly of its doubled terms, by \(h(2u)=2h(u)\) for odd \(u\). It stays even and is disjoint from the original orbit. Every orbit visiting an even term joins \(2a\). For any permanently odd start \(b\), the two doubled orbits from \(2b,2a\) meet, and division by two shows \(b\sim a\).
+
+For the second statement consider \(x=s^2-2,s^2-4\). Both are odd nonsquares between the preceding square and \(s^2\). If \(h(x)>s^2\), its parity is still odd. Until the next square an odd term can only take an even step, so no even target up to and including \((s+1)^2\) can be reached. Thus \(\tau(s^2-2)\le2\) and \(\tau(s^2-4)\le4\). The former integer exceeds 1 and is prime. The latter is \((s-2)(s+2)\), with coprime factors greater than 1 since \(s\) is odd. The divisor count factors, so each factor has exactly two divisors.
+\end{proof}
+
+For reference, the identifiers for these statements are
+\lean{conjecture_iff_two_and_three}, \lean{projected_strongly_connected},
+\lean{two_classes_of_odd_orbit}, and \lean{primes_of_even_target} in the \lean{Spiro} namespace.
+A further rigidity theorem is \lean{Spiro.Coloring.multiplicative_invariant_constant}. The checked ingredient is that for \(n\ge6\) its orbit contains a product \(ab<2n\) with \((a,b)=1\) and \(1<a,b<n\). Induction then forces any orbit-invariant function into a monoid, multiplicative on coprime inputs and equal to 1 at 1, to be identically 1. For the initial values, \(1,2,4\) lie on one orbit, \(3\to5\to7\) meets \(4\to7\). These are restrictions on the possible components.
+
+\begin{proposition}[Large powers of two on each orbit]
+For every positive start \(a\), every \(k\ge0\), and every height \(B\), the orbit from \(a\) contains an \(n>B\) with more than \(k\) primes of exponent one. In particular \(2^k\mid\tau(n)\).
+\end{proposition}
+\begin{proof}
+Let \(b(n)=\#\{p:v_p(n)=1\}\). Writing \(n=v^2s\) with \(s\) squarefree gives
+\(\tau(n)\le 2^{b(n)}\tau(v^3)\). The divisor bound \(\tau(v^3)^3\ll v^{1/2}\) and summation over \(v^2\mid n\) yield
+\(\sum_{n\le X,\,b(n)\le r}\tau(n)^3\ll2^{3r}X\).
+If \(b(x),b(y)\le k\), then \(b(xy)\le2k\). Group the ordered pairs by \(m=xy\), using \(\tau(x)\tau(y)\le\tau(m)^2\) and at most \(\tau(m)\) such pairs. Their total weight up to \(xy\le X\) is \(O(2^{6k}X)\).
+
+Take \(A>\max(a,B)\), \(Q_i=A4^i\) for \(0\le i\le J\), and \(M=A^24^J\). Suppose in each interval \([Q_i,4Q_i)\) the integers with \(b(n)\le k\) have total \(\tau\)-weight at least \(Q_i\). Pair interval \(i\) with interval \(J-i\). Each rectangle contributes at least \(M\), the first coordinates belong to disjoint intervals, and every product is below \(16M\). The preceding bound forces \(J\ll2^{6k}\). For larger \(J\) some interval \([Q,4Q)\) has low-factor weight below \(Q\). An orbit from below \(Q\) first enters below \(2Q\) because \(h(n)\le2n\). To reach \(4Q\) it must accumulate jumps exceeding \(2Q\) from distinct sources in this interval. Some source has \(b(n)>k\). Each exponent-one prime contributes a factor 2 to its divisor count. The Lean proofs are \lean{Spiro.orbit_many_single_primes} and \lean{Spiro.orbit_jump_divisible}.
+\end{proof}
+
+\subsection*{A sufficient hypothesis for the open problem}
+For clarity about conditional results, let \(F(N,T)\) be the set of \(1\le n<N\) for which the first \(T+1\) terms from \(n\) and \(n+1\) are disjoint. If some \(N_j\to\infty\) and finite \(T_j\) satisfy
+\[
+       |F(N_j,T_j)|=o\bigl(N_j/(\log N_j)^3\bigr),
+\]
+the original conjecture follows. Indeed the finite theorem \lean{Spiro.adjacent_lower_bound_of_disjoint} gives, for any disjoint pair with maximum \(B\),
+\[
+ N\le 2B+\bigl((1+\floor{\log_2 N})^3+1\bigr)(|F(N,T)|+1).
+\]
+This contradicts the hypothesis. No such sequence of bounds for \(h\) is established here. An abundance of different entrances in Theorem~\ref{thm:frontier} is compatible with their eventual coalescence.
+
+\section{A common value for a finite prefix}\label{sec:finite}
+
+\begin{theorem}[Computer-assisted]\label{thm:prefix}
+Every positive start \(a\le2^{64}\) has the integer
+\[
+             z=18\,446\,744\,632\,055\,305\,586
+\]
+on its \(h\)-orbit.
+\end{theorem}
+
+\begin{proof}
+Set \(s=2^{32}+65\), \(S=s^2\), \(t=S-32768\). Then \(z=S+1265\) and \(2^{64}<t\). It is sufficient to check the following two finite assertions:
+\begin{align}
+ & h(n)\le t+8191\quad(1\le n<t),\label{eq:entrance}\\
+ & \text{every }n\in[t,t+8191]\text{ visits }z .\label{eq:bandhit}
+\end{align}
+Indeed an increasing positive orbit starting below \(t\) has a first value at least \(t\). By \eqref{eq:entrance} this lies in the verified band, so \eqref{eq:bandhit} applies. The general inference is \lean{Spiro.hits_of_sync_window}. The Lean map also has \(h(0)=0\), which supplies the zero case of its entrance hypothesis.
+
+\emph{First computation.}
+For the primes \(p=2,3,5,7,11,13\), respectively, the inequalities
+\((e+1)^4\le c_p p^e\) hold with \(c_p=41,10,4,3,2,2\). Check \(0\le e\le5\) and then use \((7/6)^4<2\). For \(p\ge17\), \((e+1)^4\le16^e\le p^e\). Multiplication gives
+\(\tau(n)^4\le19680n\), also proved in the Lean file \lean{Spiro/Synchronization.lean}.
+Since \(t<65537^4\), only the last \(16\cdot65537\) inputs below \(t\) need inspection. Remove their factors up to 4096. A remaining factor \(r\) has at most \(\floor{\log r/\log4097}\) prime factors counted with multiplicity, computed by integer powers. Its divisor count is at most 2 to that power. Maximising these upper bounds for \(h(n)-t\) gives \(1333\).
+
+In the verification band and up to \(S+65536-1\), remove prime factors up to \(2\,700\,000\). Each remainder is 1, a prime, a prime square, or a product of two distinct primes, since the cube of the factor cutoff exceeds the largest input. Integer square root and strong tests to the first twelve prime bases distinguish the cases. Their use is deterministic here by the bound of Sorenson and Webster \cite{SW}. Put unit mass on each seed \(t,\ldots,t+8191\) and propagate masses in increasing order through the exact edges. The first vertex carrying all 8192 units is \(S+1265\). All 4096 odd seeds visit \(S-64\), and all 4096 even seeds visit \(S-211\).
+
+\emph{Independent computation.}
+For each exponent multiset the smallest number having it assigns descending exponents to ascending primes. Enumerating these products up to \(S\) gives \(\max_{n\le S}\tau(n)=184320\). The enumeration stops after the prime 53, because the product of all primes through 53 already exceeds \(S\). A segmented Eratosthenes sieve up to \(\floor{\sqrt{S+70000}}\) computes the divisor counts throughout \([t-184319,S+70000]\) using integer arithmetic. For \(\ell=t-184319\), set \(H(z)=1\), put \(H(n)=0\) for \(n>z\), and calculate \(H(n)=H(n+\tau(n))\) downwards from \(z-1\) to \(\ell\). All entries up to \(t+8191\) in this range are 1. For \(n<\ell\), \(h(n)\le\ell-1+184320=t\), so a first crossing of \(\ell\) enters the checked interval. This proves the same whole-prefix result without using the primality tests of the first computation.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity in the synchronizing window & Value\\
+\midrule
+Window length & 8192\\
+Upper bound on first entrance offset from \(t\) & 1333\\
+Earliest common offset from \(S\) & 1265\\
+First crossing offset from \(S\) at the cut \(S+65536\) & 65817\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What the proof kernel checks.}
+The file \lean{Spiro/FactorCertificate.lean} checks primality from factorizations of \(p-1\) and modular-power witnesses for Lucas' criterion. A second table gives factorizations of the actual sources, their divisor counts, and the next row or terminal value.
+The concrete development in \lean{Spiro/SquareWitness.lean} contains 287 primality rows and 44 orbit rows. The two starts \(S-64,S-211\) reach \(z\). Below \(z\) the rows on the two arms have disjoint labels preserved by each step, proving that \(z\) is their \emph{first} common value. These claims are kernel checked, as is the general entrance principle. The enumeration covering all 8192 starts and the numerical bound in \eqref{eq:entrance} are supplied by the two programs.
+
+\paragraph{Reproduction.}
+From the repository root, build the pinned Lean 4.19.0 project with \texttt{lake build} and run \lean{experiments/verify_project.py} with Python 3. The audit requests the axiom dependencies of all 164 public theorems in the 18 project Lean files. Their union is \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+Running \lean{experiments/synchronizing_square.py} with Python verifies the first computation. The switch \texttt{--first-meeting} additionally checks the preceding 64 squares for the two starts immediately below \(2^{64}\). The second computation is \lean{experiments/square_window_exact.cpp}, compiled with C++17 and 128-bit integer support and run with the argument \texttt{sync}. Both implementations use only their languages' standard libraries.

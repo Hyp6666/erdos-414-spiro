@@ -1,0 +1,86 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Components and square frontiers of the divisor-successor graph},
+  pdfauthor={Hyp6666},pdfsubject={Erdos problem 414 and the map n + tau(n)}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\leg}[2]{\bigl(\frac{#1}{#2}\bigr)}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\title[Components and square frontiers]{Components and square frontiers of the divisor-successor graph}
+\author{Hyp6666}
+\date{November 28, 2026}
+\subjclass[2020]{Primary 11A25, 11N37; Secondary 11Y16, 11Y70}
+\keywords{divisor function, coalescence, square frontier, sieve, formal verification}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For \(h(n)=n+\tau(n)\), let \(R(N)\) count the components of the positive-integer orbit graph that meet \([1,N]\).
+We prove \(R(N)<0.742\log N\) for all sufficiently large \(N\). We also show that the total number of distinct landing points at the square cuts \(s^2\), summed over \(X<s\le2X\), has order \(X\log X\). The first proof averages cuts near multiples of small prime powers. The second counts the distinct small prime factors of \(s^2-j\).
+A modification that caps the contribution of large prime factors of exponent one has global coalescence for each fixed cutoff. For the original map, two independent computations give a common value for every start up to \(2^{64}\). Lean verifies the finite entrance principle, the two final orbit segments, and several structural reductions and obstructions. The coalescence conjecture for the original map remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\tau(n)=\sum_{d\mid n}1\) and \(h(n)=n+\tau(n)\) on the positive integers.
+Write \(a\sim b\) if \(h^i(a)=h^j(b)\) for some \(i,j\ge0\), with \(h^0\) the identity. For example \(h(4)=h(5)=7\).
+Once two orbits meet, they have the same tail. Thus \(\sim\) is an equivalence relation and its classes are the components of the undirected graph with edges \(\{n,h(n)\}\).
+C.~Spiro asked whether this graph is connected. Erd\H{o}s and Graham recorded the question in 1980 \cite[p.~82]{EG}. It remains open as Erd\H{o}s problem 414 \cite{database}.
+
+A cut \(c\) is crossed by an edge with source \(n<c\) and target \(h(n)\ge c\), including equality. Each orbit starting below \(c\) crosses it exactly once. Several such edges may have the same target, and different targets may join later. We write \(\omega(n)\) for the number of distinct prime divisors, \(\varphi\) for Euler's totient, and \(\gamma\) for Euler's constant. All logarithms are natural unless a base is indicated. Constants in asymptotic estimates may depend on fixed parameters.
+
+\begin{theorem}[Components]\label{thm:components}
+Let \(R(N)\) count the classes meeting \([1,N]\), and let \(u=2\log 2\). Then
+\[
+ \limsup_{N\to\infty}\frac{R(N)}{\log N}
+ \le e^{-\gamma}(2u-1-u\log u)=0.741001587668506\ldots .
+\]
+In particular \(R(N)<0.742\log N\) for all sufficiently large \(N\).
+\end{theorem}
+
+\begin{theorem}[Square frontiers]\label{thm:frontier}
+Let \(a_s\) count the edges crossing \(s^2\), and let \(E_s\) be the set of their landing points minus \(s^2\). Then
+\[
+ X\log X\ \ll\sum_{X<s\le2X}|E_s|
+ \ \le\sum_{X<s\le2X}a_s\ \ll X\log X .
+\]
+There exist absolute \(c,c'>0\) such that at least \(c'X\) roots in each sufficiently large dyadic interval have \(|E_s|\ge c\log X\).
+\end{theorem}
+
+Sections~\ref{sec:components} and~\ref{sec:squares} give the analytic proofs. In Section~\ref{sec:cap} we preserve the location of every parity change while modifying the size of selected jumps. For each fixed cutoff the resulting map has global coalescence (Theorem~\ref{thm:cap}). Section~\ref{sec:lean} gives reductions, rigidity statements and a necessary prime pattern for a common even target. Section~\ref{sec:finite} proves a finite result for \(h\) by an exact computation with a separately identified Lean certificate. The analytic estimates in Theorems~\ref{thm:components}--\ref{thm:frontier} and the existence of the three cuts in Theorem~\ref{thm:cap} are proved on paper.
+
+\subsection*{Earlier work}
+Erd\H{o}s, S\'ark\"ozy and Pomerance \cite{ESP} proved infinite repetition results for sums of an integer and an arithmetic function, including the divisor count. For this graph, Li \cite[Thm.~3.4]{Li} proved \(R(N)\le\log N+2\gamma+O(N^{-1/4})\) and developed transfer maps between square annuli. His Theorem~8.3 gives \(O(X(\log X)^3)\) for the first moment of the square entrances. Theorem~8.14 gives a conditional improvement, and Remark~8.15 discusses the \(X\log X\) scale for the sum counting sources. Theorem~\ref{thm:frontier} attains that scale and retains its lower bound after equal targets are identified.
+
+The July 2026 \emph{Erd\H{o}s Problem a Day} report gives a computational frontier at \(10^{10}\) \cite{EPAD}. Szczupak \cite{Szczupak} reports a common component for starts below \(10^{16}\), and records the exact dynamics of twice an odd integer. Mian and Siddique \cite{MS} give Lean kernel certificates for all positive starts strictly below \(10^8\). A November computational note studies the distribution of merger heights up to \(10^9\) \cite{Muzz}. In our calculation the complete \(2^{64}\) prefix is covered by two independent integer programs. The kernel checks the general passage from an entrance interval to a prefix and the exact first meeting of two specified final arms. The verification boundary is given explicitly in Section~\ref{sec:finite}.
+
+\input{components}
+\input{frontiers}
+\input{truncation}
+\input{certificates}
+
+\section*{Availability and preparation}
+The \href{https://github.com/Hyp6666/erdos-414-spiro}{companion repository} contains the Lean sources, finite computations, source of this paper, and the longer research notes. The code is licensed under MIT and the paper and notes under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+OpenAI Codex assisted in developing the arguments, proofs, programs and exposition. The analytic proofs have undergone internal review. The kernel and computation checks described above can be run independently.
+
+\bibliographystyle{amsplain}
+\raggedright
+\bibliography{references}
+\end{document}
